@@ -1,0 +1,49 @@
+﻿@using LearnCRUDfortest.Models
+@using Microsoft.IdentityModel.Tokens
+@model List<Employee>
+
+    <h1>List of Employees</h1>
+
+
+@if (string.IsNullOrEmpty(TempData["Employee_Inserted"] as string)) 
+    {
+    <h2 class="text-success-emphasis">@TempData["Employee_Inserted"]</h2>
+}
+
+            
+
+    <a asp-action="Create" asp-controller="Home" class="mt-7">Create New Employee</a>
+    <table class="table table-bordered table-dark table-hover">
+        <thead>
+            <tr>
+                <th>Employee Name</th>
+                <th>Father Name</th>
+                <th>Salary</th>
+                <th>Gender</th>
+                <th>Address</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var item in Model)
+            {
+            <tr>
+                <td>@item.EmpName</td>
+                <td>@item.EmpFName</td>
+                <td>@item.Salary</td>
+                <td>@item.Gender</td>
+                <td>@item.Address</td>
+                <td>
+                    <a asp-action="Edit" asp-controller="Home" asp-route-id="@item.Id">Edit</a>
+                    <a asp-action="Details" asp-controller="Home" asp-route-id="@item.Id">Details</a>
+                    <a asp-action="Delete" asp-controller="Home" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+
+    </table>
+
+
+
+

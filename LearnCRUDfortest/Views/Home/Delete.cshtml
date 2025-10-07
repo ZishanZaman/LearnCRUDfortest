@@ -1,0 +1,10 @@
+﻿@using LearnCRUDfortest.Models;
+
+<h2 class="text-danger mt-3 text-center">Are You Sure You Want to Delete This Employee <strong>@Model.EmpName</strong>?</h2>
+
+<form asp-action="Delete" asp-controller="Home" method="post">
+    <input  type="hidden" name="Id" value=""/>
+    <button class="btn btn-danger mt-3">Delete</button>
+    <a asp-action="Index" asp-controller="Home" class="mt-3">Back to List</a>
+
+</form>
